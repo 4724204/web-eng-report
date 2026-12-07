@@ -36,8 +36,9 @@ export function ToggleButton({ id, completed }: ToggleButtonProps) {
 }
 ## 入力とクリックの確認
 /todosを開いて２件のTODOが表示されること、入力欄に文字を入力すると「入力中」の表示が変わり、再読み込みすると初期値に戻ることを確認した。
-ToggleButtonは表示が変わり、1件目と2件目のボタンを押すとブラウザのコンソールログに1と2が表示された。
-また、一時的にidに文字列を与えるとエラーになることも確認した。
+ToggleButtonは表示が変わり、1件目と2件目のボタンを押すとConsoleにそれぞれ１と２が表示された。
+また一時的にidへ文字列を渡すと、TypeScriptが型の不一致を示すエラーが出た。
+
 
 AddTodoFormのコード↓
 "use client";
@@ -58,17 +59,18 @@ export function AddTodoForm() {
 }
 
 
-TodoButtonのコード↓
-import type { Todo } from "@/lib/types";
-import { ToggleButton } from "./ToggleButton";
+ToggleButtonのコード↓
+"use client";
 
-type TodoItemProps = { todo: Todo };
+type ToggleButtonProps = {
+id: number;
+completed: boolean;
+};
 
-export function TodoItem({ todo }: TodoItemProps) {
-    return (
-      <li>
-        <span>{todo.title}：{todo.completed ? "完了" : "未完了"}</span>
-        <ToggleButton id={todo.id} completed={todo.completed} />
-      </li>
-    );
+export function ToggleButton({ id, completed }: ToggleButtonProps) {
+  return (
+    <button onClick={() => console.log(id)}>
+      {completed ? "完了" : "未完了"}
+    </button>
+  );
 }
